@@ -2,19 +2,13 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { Resvg } from "@resvg/resvg-js";
 
-const resources = join(
-	import.meta.dirname,
-	"..",
-	"webApp",
-	"src",
-	"webMain",
-	"resources",
-);
+const root = join(import.meta.dirname, "..");
+const resources = join(root, "webApp", "src", "webMain", "resources");
 const iconSizes = [72, 96, 128, 144, 152, 192, 384, 512];
 const faviconSizes = [16, 32, 48, 64];
 const faviconCornerRadius = 96;
 
-const icon = readFileSync(join(resources, "icons", "icon.svg"), "utf8");
+const icon = readFileSync(join(root, "icon.svg"), "utf8");
 const favicon = roundCorners(icon);
 
 writeFileSync(join(resources, "favicon.svg"), favicon);
