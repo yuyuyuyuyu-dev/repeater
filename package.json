@@ -1,9 +1,11 @@
 {
 	"private": true,
 	"devDependencies": {
-		"@biomejs/biome": "2.6.8"
+		"@biomejs/biome": "2.6.8",
+		"@resvg/resvg-js": "2.6.2"
 	},
 	"scripts": {
-		"biome": "biome"
+		"biome": "biome",
+		"icons": "node scripts/render-icons.mjs"
 	}
 }
