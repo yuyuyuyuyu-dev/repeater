@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+	<title>repeater</title>
 	<rect width="512" height="512" fill="#1976d2" />
 	<g fill="#ffffff">
 		<rect x="86" y="154" width="100" height="44" rx="22" />
