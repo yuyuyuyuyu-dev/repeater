@@ -42,10 +42,10 @@ kotlin {
             // so the version the plugin was built against is the one to use
             implementation("org.jetbrains.compose.material3:material3:${ComposeBuildConfig.composeMaterial3Version}")
             implementation(libs.compose.ui)
-            implementation(libs.compose.components.resources)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(libs.my.composables)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

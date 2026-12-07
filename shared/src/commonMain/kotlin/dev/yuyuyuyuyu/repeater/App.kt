@@ -42,6 +42,7 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import dev.yuyuyuyuyu.mycomposables.LittleDivaTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlin.math.roundToInt
@@ -62,7 +63,7 @@ private const val EXPANDED_ICON_ROTATION = 180f
 @Composable
 @Preview
 fun App() {
-    RepeaterTheme {
+    LittleDivaTheme {
         var unprocessedText by remember { mutableStateOf("") }
         var processedTextMaxLength by remember { mutableIntStateOf(DEFAULT_MAX_LENGTH) }
         var cramToTheMax by remember { mutableStateOf(false) }
