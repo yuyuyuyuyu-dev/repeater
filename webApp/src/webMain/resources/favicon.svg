@@ -4,7 +4,7 @@
 		<rect width="512" height="512" rx="96" />
 	</clipPath>
 	<g clip-path="url(#rounded-corners)">
-		<rect width="512" height="512" fill="#1976d2" />
+		<rect width="512" height="512" fill="#2c6ba8" />
 		<g fill="#ffffff">
 			<rect x="86" y="154" width="100" height="44" rx="22" />
 			<rect x="270" y="154" width="100" height="44" rx="22" />
@@ -12,7 +12,7 @@
 			<rect x="270" y="234" width="100" height="44" rx="22" />
 			<rect x="86" y="314" width="100" height="44" rx="22" />
 		</g>
-		<g fill="#bbdefb">
+		<g fill="#ffb0cf">
 			<circle cx="220" cy="176" r="22" />
 			<circle cx="404" cy="176" r="22" />
 			<circle cx="220" cy="256" r="22" />
