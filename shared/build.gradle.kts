@@ -5,6 +5,7 @@ plugins {
     alias(libs.plugins.kotlinMultiplatform)
     alias(libs.plugins.composeMultiplatform)
     alias(libs.plugins.composeCompiler)
+    alias(libs.plugins.aboutLibraries)
     alias(libs.plugins.detekt)
     alias(libs.plugins.ktlint)
 }
@@ -46,6 +47,8 @@ kotlin {
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
             implementation(libs.my.composables)
+            implementation(libs.aboutLibraries.composeCore)
+            implementation(libs.compose.componentsResources)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
@@ -55,4 +58,19 @@ kotlin {
             implementation(libs.wrappers.browser)
         }
     }
+}
+
+val aboutLibrariesResources = layout.buildDirectory.dir("generated/aboutLibrariesComposeResources")
+
+aboutLibraries {
+    export {
+        outputFile = aboutLibrariesResources.map { it.file("files/aboutlibraries.json") }
+    }
+}
+
+compose.resources {
+    customDirectory(
+        sourceSetName = "commonMain",
+        directoryProvider = tasks.named("exportLibraryDefinitions").map { aboutLibrariesResources.get() },
+    )
 }

@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,7 +22,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
@@ -39,12 +39,16 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.mikepenz.aboutlibraries.ui.compose.produceLibraries
 import dev.yuyuyuyuyu.mycomposables.LittleDivaTheme
+import dev.yuyuyuyuyu.mycomposables.MyScaffold
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import repeater.shared.generated.resources.Res
 import kotlin.math.roundToInt
 
 private const val MIN_MAX_LENGTH = 20
@@ -60,65 +64,85 @@ private val MaxLengthMarks = listOf(140, 280)
 
 private const val EXPANDED_ICON_ROTATION = 180f
 
+private const val SOURCE_CODE_URL = "https://github.com/yuyuyuyuyu-dev/repeater"
+
 @Composable
 @Preview
 fun App() {
     LittleDivaTheme {
-        var unprocessedText by remember { mutableStateOf("") }
-        var processedTextMaxLength by remember { mutableIntStateOf(DEFAULT_MAX_LENGTH) }
-        var cramToTheMax by remember { mutableStateOf(false) }
-        val processedText =
-            remember(unprocessedText, processedTextMaxLength, cramToTheMax) {
-                repeat(unprocessedText, processedTextMaxLength, cramToTheMax)
-            }
-        val inputTooLong = unprocessedText.length > processedTextMaxLength
-
         val snackbarHostState = remember { SnackbarHostState() }
+        val uriHandler = LocalUriHandler.current
+        val libraries by produceLibraries {
+            Res.readBytes("files/aboutlibraries.json").decodeToString()
+        }
 
-        Scaffold(snackbarHost = { SnackbarHost(snackbarHostState) }) { contentPadding ->
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxSize()
-                        .padding(contentPadding)
-                        .safeContentPadding()
-                        .verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Column(
-                    modifier =
-                        Modifier
-                            .widthIn(max = ContentMaxWidth)
-                            .fillMaxWidth()
-                            .padding(horizontal = 16.dp, vertical = 8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    RepeatTextField(
-                        value = unprocessedText,
-                        onValueChange = { unprocessedText = it },
-                        maxLength = processedTextMaxLength,
-                        tooLong = inputTooLong,
-                    )
-
-                    AdvancedSettings(
-                        cramToTheMax = cramToTheMax,
-                        onCramToTheMaxChange = { cramToTheMax = it },
-                        maxLength = processedTextMaxLength,
-                        onMaxLengthChange = { processedTextMaxLength = it },
-                    )
-
-                    if (!inputTooLong) {
-                        Text(processedText)
-                    }
-
-                    CopyButton(
-                        text = processedText,
-                        enabled = !inputTooLong,
-                        snackbarHostState = snackbarHostState,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
+        MyScaffold(
+            title = "repeater",
+            libraries = libraries,
+            onSourceCodeButtonClick = { uriHandler.openUri(SOURCE_CODE_URL) },
+        ) { innerPadding ->
+            Box(modifier = Modifier.padding(innerPadding)) {
+                RepeaterScreen(snackbarHostState = snackbarHostState)
+                SnackbarHost(
+                    hostState = snackbarHostState,
+                    modifier = Modifier.align(Alignment.BottomCenter),
+                )
             }
+        }
+    }
+}
+
+@Composable
+private fun RepeaterScreen(snackbarHostState: SnackbarHostState) {
+    var unprocessedText by remember { mutableStateOf("") }
+    var processedTextMaxLength by remember { mutableIntStateOf(DEFAULT_MAX_LENGTH) }
+    var cramToTheMax by remember { mutableStateOf(false) }
+    val processedText =
+        remember(unprocessedText, processedTextMaxLength, cramToTheMax) {
+            repeat(unprocessedText, processedTextMaxLength, cramToTheMax)
+        }
+    val inputTooLong = unprocessedText.length > processedTextMaxLength
+
+    Column(
+        modifier =
+            Modifier
+                .fillMaxSize()
+                .safeContentPadding()
+                .verticalScroll(rememberScrollState()),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(
+            modifier =
+                Modifier
+                    .widthIn(max = ContentMaxWidth)
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            RepeatTextField(
+                value = unprocessedText,
+                onValueChange = { unprocessedText = it },
+                maxLength = processedTextMaxLength,
+                tooLong = inputTooLong,
+            )
+
+            AdvancedSettings(
+                cramToTheMax = cramToTheMax,
+                onCramToTheMaxChange = { cramToTheMax = it },
+                maxLength = processedTextMaxLength,
+                onMaxLengthChange = { processedTextMaxLength = it },
+            )
+
+            if (!inputTooLong) {
+                Text(processedText)
+            }
+
+            CopyButton(
+                text = processedText,
+                enabled = !inputTooLong,
+                snackbarHostState = snackbarHostState,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
