@@ -17,7 +17,8 @@ internal val ExpandMoreIcon: ImageVector by lazy {
             defaultHeight = 24.dp,
             viewportWidth = 24f,
             viewportHeight = 24f,
-        ).apply {
+        )
+        .apply {
             path(fill = SolidColor(Color.Black)) {
                 moveTo(16.59f, 8.59f)
                 lineTo(12f, 13.17f)
@@ -27,5 +28,6 @@ internal val ExpandMoreIcon: ImageVector by lazy {
                 lineToRelative(6f, -6f)
                 close()
             }
-        }.build()
+        }
+        .build()
 }
